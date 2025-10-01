@@ -121,6 +121,81 @@ fun TipCalculatorScreen() {
     }
 }
 
+@Composable
+fun DiscountRadioGroup(selectedDiscount: Int) {
+    // Список возможных размеров скидки
+    val discounts = listOf(3, 5, 7, 10)
+
+    // Горизонтальный контейнер для радиокнопок
+    Row(
+        modifier = Modifier.fillMaxWidth(), // Занимает всю ширину
+        horizontalArrangement = Arrangement.SpaceEvenly // Равномерное распределение с равными отступами
+    ) {
+        // Для каждого размера скидки создаем радиокнопку
+        discounts.forEach { discount ->
+            // Контейнер для радиокнопки и подписи
+            Row(
+                verticalAlignment = Alignment.CenterVertically // Вертикальное выравнивание по центру
+            ) {
+                // Сама радиокнопка
+                RadioButton(
+                    selected = discount == selectedDiscount, // Выбрана, если соответствует расчетной скидке
+                    onClick = { /* Не кликабельно - выбор программный */ } // Пустой обработчик - кнопки не кликабельны
+                )
+                // Текст с процентом скидки
+                Text("${discount}%")
+            }
+        }
+    }
+}
+
+// Composable функция для отображения расчета итоговой суммы
+@Composable
+fun CalculateTotalSection(orderAmount: String, tipPercentage: Float, discount: Int) {
+    // Преобразуем строку суммы в число, если не получается - используем 0
+    val amount = orderAmount.toDoubleOrNull() ?: 0.0
+    // Рассчитываем сумму чаевых: сумма * процент / 100
+    val tipAmount = amount * (tipPercentage / 100)
+    // Рассчитываем сумму скидки: сумма * процент скидки / 100
+    val discountAmount = amount * (discount / 100.0)
+    // Итоговая сумма: сумма + чаевые - скидка
+    val total = amount + tipAmount - discountAmount
+
+    // Вертикальный контейнер для деталей расчета
+    Column {
+        // Заголовок секции расчета
+        Text(
+            text = "Детали расчета:",
+            style = MaterialTheme.typography.titleMedium // Стиль среднего заголовка
+        )
+        // Отображение исходной суммы заказа (форматирование до 2 знаков после запятой)
+        Text("Сумма заказа: ${"%.2f".format(amount)} руб")
+        // Отображение суммы чаевых
+        Text("Чаевые (${tipPercentage.toInt()}%): ${"%.2f".format(tipAmount)} руб")
+        // Отображение суммы скидки
+        Text("Скидка ($discount%): ${"%.2f".format(discountAmount)} руб")
+        // Отображение итоговой суммы (выделенный стиль)
+        Text(
+            text = "Итого: ${"%.2f".format(total)} руб",
+            style = MaterialTheme.typography.headlineSmall, // Стиль маленького заголовка
+            color = MaterialTheme.colorScheme.primary // Основной цвет темы
+        )
+    }
+}
+
+// Функция для расчета скидки на основе количества блюд
+fun calculateDiscount(dishCount: Int): Int {
+    // Возвращаем процент скидки в зависимости от количества блюд
+    return when {
+        dishCount <= 0 -> 0 // Если блюд нет или отрицательное число - скидки нет
+        dishCount <= 2 -> 3 // 1-2 блюда: 3% скидка
+        dishCount <= 5 -> 5 // 3-5 блюд: 5% скидка
+        dishCount <= 10 -> 7 // 6-10 блюд: 7% скидка
+        else -> 10 // Более 10 блюд: 10% скидка
+    }
+}
+
+// Preview функция для предварительного просмотра в Android Studio
 @Preview(showBackground = true)
 @Composable
 fun TipCalculatorPreview() {
