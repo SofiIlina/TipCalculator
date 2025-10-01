@@ -85,6 +85,28 @@ fun TipCalculatorScreen() {
 
         // Дополнительное пространство перед следующей секцией
         Spacer(modifier = Modifier.height(8.dp))
+
+        // Текст, отображающий текущий процент чаевых
+        Text("Чаевые: ${tipPercentage.toInt()}%")
+        // Слайдер для выбора процента чаевых
+        Slider(
+            value = tipPercentage, // Текущее значение из состояния
+            onValueChange = { tipPercentage = it }, // Обновляем состояние при перемещении ползунка
+            valueRange = 0f..25f, // Диапазон значений от 0 до 25
+            steps = 24, // Количество шагов (25-1=24 шага)
+            modifier = Modifier.fillMaxWidth() // Занимает всю ширину
+        )
+        // Строка с подписями минимального и максимального значения слайдера
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween // Равномерное распределение
+        ) {
+            Text("0") // Минимальное значение
+            Text("25") // Максимальное значение
+        }
+
+        // Пространство перед следующей секцией
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
