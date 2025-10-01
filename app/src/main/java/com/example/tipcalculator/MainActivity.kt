@@ -46,7 +46,7 @@ fun TipCalculatorScreen() {
 
     // Рассчитываем размер скидки на основе количества блюд
     // toIntOrNull() безопасно преобразует строку в число, если не получается - возвращает 0
-    //val discount = calculateDiscount(dishCount.toIntOrNull() ?: 0)
+    val discount = calculateDiscount(dishCount.toIntOrNull() ?: 0)
 
     // Вертикальный контейнер для всех элементов интерфейса
     Column(
@@ -107,6 +107,17 @@ fun TipCalculatorScreen() {
 
         // Пространство перед следующей секцией
         Spacer(modifier = Modifier.height(8.dp))
+
+        // Заголовок секции скидки
+        Text("Скидка:")
+        // Группа радиокнопок для отображения скидки
+        DiscountRadioGroup(discount)
+
+        // Пространство перед финальной секцией
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Секция с расчетом и отображением итоговой суммы
+        CalculateTotalSection(orderAmount, tipPercentage, discount)
     }
 }
 
