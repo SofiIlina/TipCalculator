@@ -55,6 +55,36 @@ fun TipCalculatorScreen() {
             .padding(24.dp), // Внутренние отступы от краев экрана
         verticalArrangement = Arrangement.spacedBy(16.dp) // Расстояние между элементами
     ) {
+        // Заголовок приложения
+        Text(
+            text = "Калькулятор чаевых",
+            style = MaterialTheme.typography.headlineMedium, // Стиль из темы
+            modifier = Modifier.align(Alignment.CenterHorizontally) // Выравнивание по центру
+        )
+
+        // Пустое пространство для визуального разделения
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Поле ввода для суммы заказа
+        OutlinedTextField(
+            value = orderAmount, // Текущее значение из состояния
+            onValueChange = { orderAmount = it }, // Обновляем состояние при изменении текста
+            label = { Text("Сумма заказа") }, // Подпись поля
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), // Цифровая клавиатура
+            modifier = Modifier.fillMaxWidth() // Занимает всю ширину родителя
+        )
+
+        // Поле ввода для количества блюд
+        OutlinedTextField(
+            value = dishCount, // Текущее значение из состояния
+            onValueChange = { dishCount = it }, // Обновляем состояние при изменении текста
+            label = { Text("Количество блюд") }, // Подпись поля
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), // Цифровая клавиатура
+            modifier = Modifier.fillMaxWidth() // Занимает всю ширину родителя
+        )
+
+        // Дополнительное пространство перед следующей секцией
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
