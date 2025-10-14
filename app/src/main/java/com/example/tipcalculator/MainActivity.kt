@@ -25,7 +25,6 @@ class MainActivity : ComponentActivity() {
                 // Основная поверхность для контента
                 Surface(
                     modifier = Modifier.fillMaxSize(), // Занимает весь экран
-                    color = MaterialTheme.colorScheme.background // Цвет фона из темы
                 ) {
                     // Отображаем главный экран калькулятора
                     TipCalculatorScreen()
@@ -42,7 +41,8 @@ fun TipCalculatorScreen() {
     // Состояние для хранения количества блюд (текстовое значение)
     var dishCount by remember { mutableStateOf("") }
     // Состояние для хранения процента чаевых (числовое значение)
-    var tipPercentage by remember { mutableStateOf(0f) }
+    var tipPercentage by remember { mutableFloatStateOf(0f) }
+    //by remember - делегируем запоминание в системе
 
     // Рассчитываем размер скидки на основе количества блюд
     // toIntOrNull() безопасно преобразует строку в число, если не получается - возвращает 0
@@ -73,6 +73,8 @@ fun TipCalculatorScreen() {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), // Цифровая клавиатура
             modifier = Modifier.fillMaxWidth() // Занимает всю ширину родителя
         )
+
+        //it — новое значение текста из поля ввода.
 
         // Поле ввода для количества блюд
         OutlinedTextField(
@@ -140,7 +142,7 @@ fun DiscountRadioGroup(selectedDiscount: Int) {
                 // Сама радиокнопка
                 RadioButton(
                     selected = discount == selectedDiscount, // Выбрана, если соответствует расчетной скидке
-                    onClick = { /* Не кликабельно - выбор программный */ } // Пустой обработчик - кнопки не кликабельны
+                    onClick = { /* Не кликабельно */ } // Пустой обработчик - кнопки не кликабельны
                 )
                 // Текст с процентом скидки
                 Text("${discount}%")
@@ -154,12 +156,13 @@ fun DiscountRadioGroup(selectedDiscount: Int) {
 fun CalculateTotalSection(orderAmount: String, tipPercentage: Float, discount: Int) {
     // Преобразуем строку суммы в число, если не получается - используем 0
     val amount = orderAmount.toDoubleOrNull() ?: 0.0
-    // Рассчитываем сумму чаевых: сумма * процент / 100
-    val tipAmount = amount * (tipPercentage / 100)
     // Рассчитываем сумму скидки: сумма * процент скидки / 100
-    val discountAmount = amount * (discount / 100.0)
+    val discountAmount = amount * discount / 100.0
+    val discountedBill = amount - discountAmount
+    // Рассчитываем сумму чаевых: сумма * процент / 100
+    val tipAmount = discountedBill * tipPercentage / 100.0
     // Итоговая сумма: сумма + чаевые - скидка
-    val total = amount + tipAmount - discountAmount
+    val total = discountedBill + tipAmount
 
     // Вертикальный контейнер для деталей расчета
     Column {
@@ -178,7 +181,7 @@ fun CalculateTotalSection(orderAmount: String, tipPercentage: Float, discount: I
         Text(
             text = "Итого: ${"%.2f".format(total)} руб",
             style = MaterialTheme.typography.headlineSmall, // Стиль маленького заголовка
-            color = MaterialTheme.colorScheme.primary // Основной цвет темы
+            //color = MaterialTheme.colorScheme.primary // Основной цвет темы
         )
     }
 }
